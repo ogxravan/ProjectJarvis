@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@circle-fin/developer-controlled-wallets": "^10.3.0",
+    "@types/node": "^25.6.0",
+    "save-dev": "^0.0.1-security",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,29 @@
+# Jarvis Premium - Complete Dependencies
+
+# Core AI
+ollama>=0.1.0
+
+# Speech-to-Text
+faster-whisper>=0.10.0
+torch>=2.0.0
+
+# Text-to-Speech
+kokoro>=0.3.0
+
+# Audio
+sounddevice>=0.4.6
+numpy>=1.24.0
+soundfile>=0.12.0
+
+# PC Control
+pyautogui>=0.9.54
+
+# HTTP & APIs
+requests>=2.31.0
+
+# Google Services
+google-api-python-client>=2.100.0
+google-auth>=2.23.0
+
+# Utilities
+python-dotenv>=1.0.0

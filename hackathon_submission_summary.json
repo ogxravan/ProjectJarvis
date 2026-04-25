@@ -1,0 +1,141 @@
+{
+  "hackathon": "Agentic Economy on Arc",
+  "track": "Agent-to-Agent Payment Loop",
+  "submission_date": "2026-04-23T00:51:04.458409",
+  "requirements_met": {
+    "per_action_pricing": "$0.001 per call (\u2264 $0.01 \u2705)",
+    "transaction_count": "60 transactions (\u2265 50 \u2705)",
+    "margin_explanation": "See STEP 5 above",
+    "technologies": [
+      "Arc L1",
+      "USDC",
+      "Circle Nanopayments",
+      "x402"
+    ]
+  },
+  "marketplace_stats": {
+    "total_agents": 6,
+    "total_transactions": 60,
+    "total_volume_usdc": 0.060000000000000046,
+    "average_transaction_size": 0.0010000000000000007,
+    "transactions": [
+      {
+        "tx_id": "a414c868-7bb9-41e3-8403-c313e84b3778",
+        "onchain_tx_id": "7f03c87e-0073-5233-afe5-b29ac6403146",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
+        "amount": 0.001,
+        "service": "translation",
+        "agent_id": "ai_agent",
+        "timestamp": "2026-04-23T00:50:52.339694",
+        "status": "completed"
+      },
+      {
+        "tx_id": "46e54d3d-d0e0-49bd-8d4e-71c7a68edcc1",
+        "onchain_tx_id": "86e8c233-567d-51ca-bb97-af59ca52251d",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x33b9d656757f4241f9482bf5a76dea517863ae6d",
+        "amount": 0.001,
+        "service": "breaking_news",
+        "agent_id": "news_agent",
+        "timestamp": "2026-04-23T00:50:53.698841",
+        "status": "completed"
+      },
+      {
+        "tx_id": "e6ede9e2-f269-4901-8dab-76aaf5cbf7f4",
+        "onchain_tx_id": "5f6432f1-0bde-50d2-ba69-16c3dcfb83bd",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb1",
+        "amount": 0.001,
+        "service": "stocks",
+        "agent_id": "data_agent",
+        "timestamp": "2026-04-23T00:50:54.934905",
+        "status": "completed"
+      },
+      {
+        "tx_id": "f3e7395c-f894-4378-9ce5-80ae816aee85",
+        "onchain_tx_id": "62cabc38-1c5f-5266-ba7f-6b09a5e8990b",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
+        "amount": 0.001,
+        "service": "translation",
+        "agent_id": "ai_agent",
+        "timestamp": "2026-04-23T00:50:56.182505",
+        "status": "completed"
+      },
+      {
+        "tx_id": "026ba24b-dbcc-44ab-9247-6e374ac907c6",
+        "onchain_tx_id": "f9e05fb7-9e88-50c9-874f-6ff746ac43e6",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x33b9d656757f4241f9482bf5a76dea517863ae6d",
+        "amount": 0.001,
+        "service": "breaking_news",
+        "agent_id": "news_agent",
+        "timestamp": "2026-04-23T00:50:57.408056",
+        "status": "completed"
+      },
+      {
+        "tx_id": "971d7668-5f64-41ca-8cd6-475fcd76a1ae",
+        "onchain_tx_id": "b1070ec6-ea2b-5c68-a53e-62dc79f55ce1",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb1",
+        "amount": 0.001,
+        "service": "stocks",
+        "agent_id": "data_agent",
+        "timestamp": "2026-04-23T00:50:58.667993",
+        "status": "completed"
+      },
+      {
+        "tx_id": "357ce081-0dce-4b9e-96da-d8a44e139d3d",
+        "onchain_tx_id": "b06ae615-53ee-5da1-9149-ccf6e82db37e",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
+        "amount": 0.001,
+        "service": "translation",
+        "agent_id": "ai_agent",
+        "timestamp": "2026-04-23T00:51:00.029140",
+        "status": "completed"
+      },
+      {
+        "tx_id": "649398cf-a95d-4304-a9fb-d4fac0d11f95",
+        "onchain_tx_id": "0419924b-2345-5f29-bb12-d09b4d61de02",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x33b9d656757f4241f9482bf5a76dea517863ae6d",
+        "amount": 0.001,
+        "service": "breaking_news",
+        "agent_id": "news_agent",
+        "timestamp": "2026-04-23T00:51:01.659029",
+        "status": "completed"
+      },
+      {
+        "tx_id": "e2934540-5192-44a8-b19c-d9f4a9acfa75",
+        "onchain_tx_id": "420613d4-6dcf-5bc2-915c-bf7196dd7e91",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb1",
+        "amount": 0.001,
+        "service": "stocks",
+        "agent_id": "data_agent",
+        "timestamp": "2026-04-23T00:51:03.239324",
+        "status": "completed"
+      },
+      {
+        "tx_id": "aab32f86-3324-4f28-824c-6ac5b631cb03",
+        "onchain_tx_id": "0e1f958a-17c2-5271-bcea-130034b7858f",
+        "from_wallet": "914716fb-d145-5451-94a4-bf96afa17aea",
+        "to_address": "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
+        "amount": 0.001,
+        "service": "translation",
+        "agent_id": "ai_agent",
+        "timestamp": "2026-04-23T00:51:04.451838",
+        "status": "completed"
+      }
+    ]
+  },
+  "economic_analysis": {
+    "transaction_value": 0.001,
+    "arc_gas_estimate": 0.0001,
+    "traditional_gas_estimate": 5.0,
+    "arc_margin_percent": 90,
+    "traditional_margin_percent": -499900
+  }
+}

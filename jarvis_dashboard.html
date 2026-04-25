@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jarvis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #ffffff;
+  --muted: rgba(255,255,255,0.3);
+  --dim: rgba(255,255,255,0.08);
+  --bar-idle: rgba(255,255,255,0.12);
+  --bar-listen: rgba(255,255,255,0.9);
+  --bar-speak: #ffffff;
+  --bar-think: rgba(255,255,255,0.5);
+  --radius: 60px;
+  --bar-w: 52px;
+  --gap: 14px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top name */
+.name {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+  position: fixed;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* 4 bars container */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--gap);
+  height: 200px;
+}
+
+.bar {
+  width: var(--bar-w);
+  border-radius: var(--radius);
+  background: var(--bar-idle);
+  transition: height 0.12s cubic-bezier(0.4, 0, 0.2, 1),
+              background 0.4s ease,
+              opacity 0.4s ease;
+  height: 8px;
+}
+
+/* Idle — very subtle breathing */
+.bar.idle { animation: idle-breathe 3s ease-in-out infinite; }
+.bar.idle:nth-child(2) { animation-delay: 0.3s; }
+.bar.idle:nth-child(3) { animation-delay: 0.6s; }
+.bar.idle:nth-child(4) { animation-delay: 0.9s; }
+@keyframes idle-breathe {
+  0%, 100% { height: 8px;  opacity: 0.4; }
+  50%       { height: 14px; opacity: 0.6; }
+}
+
+/* Listening */
+.bar.listening {
+  background: var(--bar-listen);
+  animation: listen-bounce 0.7s ease-in-out infinite;
+}
+.bar.listening:nth-child(1) { animation-delay: 0s;    animation-duration: 0.65s; }
+.bar.listening:nth-child(2) { animation-delay: 0.12s; animation-duration: 0.75s; }
+.bar.listening:nth-child(3) { animation-delay: 0.24s; animation-duration: 0.6s;  }
+.bar.listening:nth-child(4) { animation-delay: 0.08s; animation-duration: 0.8s;  }
+@keyframes listen-bounce {
+  0%, 100% { height: 20px;  }
+  50%       { height: 90px; }
+}
+
+/* Speaking */
+.bar.speaking {
+  background: var(--bar-speak);
+  animation: speak-wave 0.45s ease-in-out infinite;
+}
+.bar.speaking:nth-child(1) { animation-delay: 0s;    animation-duration: 0.42s; }
+.bar.speaking:nth-child(2) { animation-delay: 0.1s;  animation-duration: 0.38s; }
+.bar.speaking:nth-child(3) { animation-delay: 0.07s; animation-duration: 0.5s;  }
+.bar.speaking:nth-child(4) { animation-delay: 0.15s; animation-duration: 0.44s; }
+@keyframes speak-wave {
+  0%, 100% { height: 30px; }
+  50%       { height: 140px; }
+}
+
+/* Thinking */
+.bar.thinking {
+  background: var(--bar-think);
+  animation: think-pulse 1.4s ease-in-out infinite;
+}
+.bar.thinking:nth-child(1) { animation-delay: 0s;    }
+.bar.thinking:nth-child(2) { animation-delay: 0.18s; }
+.bar.thinking:nth-child(3) { animation-delay: 0.36s; }
+.bar.thinking:nth-child(4) { animation-delay: 0.54s; }
+@keyframes think-pulse {
+  0%, 100% { height: 10px; opacity: 0.3; }
+  50%       { height: 50px; opacity: 0.8; }
+}
+
+/* Status label */
+.status {
+  margin-top: 48px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.22);
+  text-transform: uppercase;
+  transition: color 0.4s ease, opacity 0.4s ease;
+  min-height: 16px;
+}
+.status.listening { color: rgba(255,255,255,0.7);  }
+.status.speaking  { color: rgba(255,255,255,0.85); }
+.status.thinking  { color: rgba(255,255,255,0.4);  }
+
+/* Transcript */
+.transcript {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  max-width: 480px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  min-height: 24px;
+  padding: 0 24px;
+  transition: opacity 0.3s ease;
+}
+
+/* Conversation — bottom sheet style */
+.convo {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  padding: 0 0 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-height: 35vh;
+  overflow: hidden;
+}
+
+.msg {
+  max-width: 420px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  animation: msg-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes msg-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.msg.you {
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.55);
+  align-self: flex-end;
+  text-align: right;
+}
+.msg.jarvis {
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.75);
+  align-self: flex-start;
+}
+
+/* Connection dot — bottom right */
+.conn {
+  position: fixed;
+  bottom: 20px; right: 28px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 0.08em;
+}
+.conn-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.conn-dot.on {
+  background: #34c759;
+  box-shadow: 0 0 8px #34c759;
+}
+</style>
+</head>
+<body>
+
+<div class="name">Jarvis</div>
+
+<div class="bars" id="bars">
+  <div class="bar idle" id="b1"></div>
+  <div class="bar idle" id="b2"></div>
+  <div class="bar idle" id="b3"></div>
+  <div class="bar idle" id="b4"></div>
+</div>
+
+<div class="status" id="status"></div>
+<div class="transcript" id="transcript">—</div>
+
+<div class="convo" id="convo"></div>
+
+<div class="conn">
+  <div class="conn-dot" id="conn-dot"></div>
+  <span id="conn-text">offline</span>
+</div>
+
+<script>
+const b1 = document.getElementById('b1');
+const b2 = document.getElementById('b2');
+const b3 = document.getElementById('b3');
+const b4 = document.getElementById('b4');
+const allBars = [b1, b2, b3, b4];
+
+const statusEl    = document.getElementById('status');
+const transcriptEl = document.getElementById('transcript');
+const convoEl     = document.getElementById('convo');
+const connDot     = document.getElementById('conn-dot');
+const connText    = document.getElementById('conn-text');
+
+const THINK = [
+  'Thinking…', 'One moment…', 'On it…',
+  'Processing…', 'Give me a sec…', 'Let me think…'
+];
+
+const STATUS_LABELS = {
+  idle:      '',
+  ready:     '',
+  listening: 'Listening',
+  speaking:  'Speaking',
+  thinking:  'Thinking',
+};
+
+function setState(state) {
+  allBars.forEach(b => {
+    b.className = 'bar ' + state;
+  });
+  statusEl.className = 'status ' + state;
+  statusEl.textContent = STATUS_LABELS[state] ?? state;
+
+  if (state === 'thinking') {
+    transcriptEl.textContent = THINK[Math.floor(Math.random() * THINK.length)];
+  }
+  if (state === 'listening') {
+    transcriptEl.textContent = '—';
+  }
+}
+
+const SKIP = ['On it', 'Give me a sec', 'Let me think',
+              'Working on it', 'Processing', 'One moment'];
+
+function addMsg(role, text) {
+  if (role === 'jarvis' && SKIP.some(s => text.startsWith(s))) return;
+  const d = document.createElement('div');
+  d.className = 'msg ' + role;
+  d.textContent = text;
+  convoEl.appendChild(d);
+  convoEl.scrollTop = convoEl.scrollHeight;
+  while (convoEl.children.length > 6) convoEl.removeChild(convoEl.children[0]);
+}
+
+// WebSocket
+let ws;
+function connect() {
+  ws = new WebSocket('ws://localhost:8765');
+
+  ws.onopen = () => {
+    connDot.classList.add('on');
+    connText.textContent = 'online';
+    transcriptEl.textContent = 'Ready.';
+    setState('idle');
+  };
+
+  ws.onmessage = e => {
+    const data = JSON.parse(e.data);
+    if (data.type === 'status') {
+      setState(data.value);
+    } else if (data.type === 'jarvis') {
+      transcriptEl.textContent = data.text;
+      addMsg('jarvis', data.text);
+    } else if (data.type === 'user') {
+      transcriptEl.textContent = data.text;
+      addMsg('you', data.text);
+    }
+  };
+
+  ws.onclose = () => {
+    connDot.classList.remove('on');
+    connText.textContent = 'offline';
+    setState('idle');
+    setTimeout(connect, 3000);
+  };
+}
+
+connect();
+</script>
+</body>
+</html>
